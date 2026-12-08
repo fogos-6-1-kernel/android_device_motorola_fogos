@@ -76,17 +76,8 @@ clone_if_missing "${ORG_BASE}/android_kernel_motorola_sm6375-6.1.git" "lineage-2
 clone_if_missing "${ORG_BASE}/android_hardware_motorola.git" "lineage-24.0-6.1" "hardware/motorola"
 clone_if_missing "${ORG_BASE}/android_hardware_samsung_slsi_nfc.git" "lineage-24.0-6.1" "hardware/samsung_slsi/nfc"
 
-# 2. Optional vendor extras referenced by device makefiles
-clone_if_missing "${SEDONA_BASE}/proprietary_vendor_motorola_dolby.git" "lineage-24.0" "vendor/motorola/dolby"
-if [ ! -f "vendor/motorola/camera/camera.mk" ]; then
-    echo "[info] vendor/motorola/camera not found; attempting clone (non-fatal if private)..."
-    if ! git clone "https://github.com/project-moon-gazer/vendor_motorola_camera.git" -b "main" "vendor/motorola/camera" 2>/dev/null; then
-        echo "[warn] Could not clone vendor/motorola/camera automatically; provide it or drop its inheritance on non-Lineage builds."
-        rm -rf "vendor/motorola/camera"
-    fi
-else
-    echo "[ok] vendor/motorola/camera already exists"
-fi
+# 2. Dolby Atmos HAL
+clone_if_missing "https://github.com/Ghosuto/hardware_dolby.git" "16" "hardware/dolby"
 
 # 3. Linux 6.1 QCOM HAL trees (userspace HALs, cannot be inlined in kernel)
 clone_if_missing "${SEDONA_BASE}/android_hardware_qcom_audio.git" "lineage-24.0-6.1" "hardware/qcom-caf/fogos-legacy-audio"
