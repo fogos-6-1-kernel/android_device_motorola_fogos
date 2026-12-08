@@ -76,8 +76,9 @@ clone_if_missing "${ORG_BASE}/android_kernel_motorola_sm6375-6.1.git" "lineage-2
 clone_if_missing "${ORG_BASE}/android_hardware_motorola.git" "lineage-24.0-6.1" "hardware/motorola"
 clone_if_missing "${ORG_BASE}/android_hardware_samsung_slsi_nfc.git" "lineage-24.0-6.1" "hardware/samsung_slsi/nfc"
 
-# 2. Dolby Atmos HAL
+# 2. Dolby Atmos HAL & FogosParts
 clone_if_missing "https://github.com/Ghosuto/hardware_dolby.git" "16" "hardware/dolby"
+clone_if_missing "https://github.com/fogos-5-4/android_packages_apps_FogosParts.git" "main" "packages/apps/FogosParts"
 
 # 3. Linux 6.1 QCOM HAL trees (userspace HALs, cannot be inlined in kernel)
 clone_if_missing "${SEDONA_BASE}/android_hardware_qcom_audio.git" "lineage-24.0-6.1" "hardware/qcom-caf/fogos-legacy-audio"
