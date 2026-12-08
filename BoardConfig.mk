@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 DEVICE_PATH := device/motorola/fogos
+TARGET_KERNEL_PROFILE := fogos
 
 include device/motorola/sm6375-common/BoardConfigCommon.mk
 
