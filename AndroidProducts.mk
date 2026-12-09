@@ -5,5 +5,5 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_fogos.mk
 
 COMMON_LUNCH_CHOICES := \
-    halcyon_fogos-cp2a-userdebug \
-    lineage_fogos-cp2a-userdebug
+    halcyon_fogos-bp4a-userdebug \
+    lineage_fogos-bp4a-userdebug
