@@ -103,6 +103,15 @@ mkdir -p hardware/qcom device/qcom/sepolicy_vndr hardware/qcom-caf/sm6375-6.1
 [ -e hardware/qcom-caf/sm6375-6.1/Android.bp ] || ln -sfn ../common/os_pickup_qssi.bp hardware/qcom-caf/sm6375-6.1/Android.bp
 
 # 5. ROM compatibility auto-checks
+HEALTH_VINTF="vendor/qcom/opensource/healthd-ext/aidl/android.hardware.health-service.qti.xml"
+HEALTH_API_DIR="hardware/interfaces/health/aidl/aidl_api/android.hardware.health"
+if [ -f "${HEALTH_VINTF}" ] && [ -d "${HEALTH_API_DIR}" ] && [ ! -d "${HEALTH_API_DIR}/5" ] && [ -d "${HEALTH_API_DIR}/4" ]; then
+    if grep -q "<version>5</version>" "${HEALTH_VINTF}"; then
+        echo "[patch] Downgrading ${HEALTH_VINTF} from health AIDL v5 to v4 (Android 16)"
+        sed -i 's|<version>5</version>|<version>4</version>|g' "${HEALTH_VINTF}"
+    fi
+fi
+
 SEPOLICY_PICKUP="hardware/qcom-caf/common/os_pickup_sepolicy_vndr.mk"
 if [ -f "${SEPOLICY_PICKUP}" ] && [ ! -f "device/lineage/sepolicy/qcom/sepolicy.mk" ]; then
     ROM_SEPOLICY="$(find device -maxdepth 4 -path 'device/*/sepolicy/qcom/sepolicy.mk' 2>/dev/null | head -n 1 || true)"
