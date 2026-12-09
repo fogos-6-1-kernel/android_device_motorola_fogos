@@ -269,9 +269,12 @@
 
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 
-    <integer name="config_defaultRefreshRateInZone">90</integer>
+    <integer name="config_defaultRefreshRateInZone">120</integer>
 
     <dimen name="status_bar_height_default">28dp</dimen>
 
     <dimen name="status_bar_height_landscape">28dp</dimen>
+
+    <!-- System Info -->
+    <integer name="config_sysCPUTempMultiplier">1000</integer>
 </resources>
