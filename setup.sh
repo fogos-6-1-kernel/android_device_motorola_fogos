@@ -73,6 +73,10 @@ clone_if_missing "${ORG_BASE}/android_device_motorola_sm6375-common.git" "lineag
 clone_if_missing "${ORG_BASE}/proprietary_vendor_motorola_fogos.git" "lineage-24.0" "vendor/motorola/fogos"
 clone_if_missing "${ORG_BASE}/proprietary_vendor_motorola_sm6375-common.git" "lineage-24.0" "vendor/motorola/sm6375-common"
 clone_if_missing "${ORG_BASE}/android_kernel_motorola_sm6375-6.1.git" "lineage-24.0" "kernel/motorola/sm6375-6.1"
+if [ -f "kernel/motorola/sm6375-6.1/.gitmodules" ] && grep -q "KernelSU" "kernel/motorola/sm6375-6.1/.gitmodules" && [ ! -f "kernel/motorola/sm6375-6.1/KernelSU/kernel/Kconfig" ]; then
+    echo "[submodule] Initializing BakaSU submodule in kernel/motorola/sm6375-6.1"
+    git -C "kernel/motorola/sm6375-6.1" submodule update --init KernelSU
+fi
 clone_if_missing "${ORG_BASE}/android_hardware_motorola.git" "lineage-24.0-6.1" "hardware/motorola"
 clone_if_missing "${ORG_BASE}/android_hardware_samsung_slsi_nfc.git" "lineage-24.0-6.1" "hardware/samsung_slsi/nfc"
 
