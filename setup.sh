@@ -112,8 +112,40 @@ if [ -f "${SEPOLICY_PICKUP}" ] && [ ! -f "device/lineage/sepolicy/qcom/sepolicy.
     fi
 fi
 
+apply_patch_if_needed() {
+    local target_dir=$1
+    local patch_file=$2
+
+    if [ ! -d "${target_dir}" ]; then
+        echo "[warn] ${target_dir} missing; skipping patch $(basename "${patch_file}")"
+        return 0
+    fi
+
+    if [ ! -f "${patch_file}" ]; then
+        echo "[warn] patch file ${patch_file} missing"
+        return 0
+    fi
+
+    if git -C "${target_dir}" apply --reverse --check "${patch_file}" >/dev/null 2>&1; then
+        echo "[ok] ${target_dir} already patched ($(basename "${patch_file}"))"
+        return 0
+    fi
+
+    if git -C "${target_dir}" apply --check "${patch_file}" >/dev/null 2>&1; then
+        echo "[patch] Applying $(basename "${patch_file}") -> ${target_dir}"
+        git -C "${target_dir}" apply "${patch_file}"
+        return 0
+    fi
+
+    echo "[warn] Patch $(basename "${patch_file}") did not apply cleanly to ${target_dir}"
+    return 1
+}
+
 if [ ! -f "vendor/lineage/config/common_full_phone.mk" ]; then
     echo "[note] Non-Lineage ROM detected (vendor/lineage absent). Ensure a <rom>_fogos.mk target is registered in device/motorola/fogos/AndroidProducts.mk."
 fi
+
+# 6. Local HAL patches (e.g. MotoParts manual lock hook in libperfmgr)
+apply_patch_if_needed "hardware/google/pixel" "${SCRIPT_DIR}/patches/0001-libperfmgr-Honor-MotoParts-manual-lock-property.patch"
 
 echo "==> Setup complete."

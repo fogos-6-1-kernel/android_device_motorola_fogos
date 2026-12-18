@@ -1,0 +1,33 @@
+From f8ab5ec45dfed2df8a4bf527c9e4e30b78b887cd Mon Sep 17 00:00:00 2001
+From: tiraq-official <203848980+tiraq-official@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 19:57:39 +0000
+Subject: [PATCH] libperfmgr: Honor persist.sys.motoparts.lock.* manual
+ overrides in FileNode
+
+Skip powerhint FileNode writes while persist.sys.motoparts.lock.<Name> is true so manual CPU/GPU clocks and bus_split locked from MotoParts are not overwritten by touch/interaction boosts, and mark reset_on_init_ to restore cleanly when unlocked.
+
+Change-Id: Id109da507d3d3f5dbe53df69f333a7c5beb26af8
+---
+ power-libperfmgr/libperfmgr/FileNode.cc | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/power-libperfmgr/libperfmgr/FileNode.cc b/power-libperfmgr/libperfmgr/FileNode.cc
+index 01ef9f3..144895c 100644
+--- a/power-libperfmgr/libperfmgr/FileNode.cc
++++ b/power-libperfmgr/libperfmgr/FileNode.cc
+@@ -55,6 +55,12 @@ std::chrono::milliseconds FileNode::Update(bool log_error) {
+         }
+     }
+ 
++    // Honor explicit manual lock from MotoParts until restored to system default
++    if (android::base::GetBoolProperty("persist.sys.motoparts.lock." + GetName(), false)) {
++        reset_on_init_ = true;
++        return expire_time;
++    }
++
+     // Update node only if request index changes
+     if (value_index != current_val_index_ || reset_on_init_) {
+         const std::string& req_value =
+-- 
+2.43.0
+
