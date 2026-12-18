@@ -1,9 +1,10 @@
 # Native video on Fogos
 
 Fogos inherits Malmo's Codec2 service, video libraries, codec configuration and
-Motorola-signed Venus firmware from `sm6375-common`. Use the matching native
-`msm_video.ko` and base DTB from `android_device_motorola_fogos-kernel`; the
-existing kernel image and unrelated modules are retained.
+Motorola-signed Venus firmware from `sm6375-common`. The matching native
+`msm_video.ko` (from `techpack/video`) and merged base DTB (with `techpack/dt-video`
+and the Malmo 7 MiB Venus carveout) are built inline from
+`kernel/motorola/sm6375-6.1`.
 
 The signed 2026-12-15 ROM built incrementally in the existing Android `out`.
 The 2026-12-16 bugreport confirms AVC decoding and encoding at 720x1600.
