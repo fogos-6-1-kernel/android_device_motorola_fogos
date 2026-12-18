@@ -149,7 +149,8 @@ if [ ! -f "vendor/lineage/config/common_full_phone.mk" ]; then
     echo "[note] Non-Lineage ROM detected (vendor/lineage absent). Ensure a <rom>_fogos.mk target is registered in device/motorola/fogos/AndroidProducts.mk."
 fi
 
-# 6. Local HAL patches (e.g. MotoParts manual lock hook in libperfmgr)
+# 6. Local HAL / framework patches
 apply_patch_if_needed "hardware/google/pixel" "${SCRIPT_DIR}/patches/0001-libperfmgr-Honor-MotoParts-manual-lock-property.patch"
+apply_patch_if_needed "frameworks/av" "${SCRIPT_DIR}/patches/0002-libcameraservice-Ignore-out-of-order-shutter-notifications.patch"
 
 echo "==> Setup complete."
