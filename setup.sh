@@ -68,30 +68,30 @@ pull_lfs_if_present() {
 echo "==> Setting up fogos (SM6375 6.1 inline) from ${TOP_DIR}"
 
 # 1. Core device, common, vendor, hardware, and inline 6.1 kernel repositories
-clone_if_missing "${ORG_BASE}/android_device_motorola_fogos.git" "lineage-24.0" "device/motorola/fogos"
-clone_if_missing "${ORG_BASE}/android_device_motorola_sm6375-common.git" "lineage-24.0" "device/motorola/sm6375-common"
+clone_if_missing "${ORG_BASE}/android_device_motorola_fogos.git" "lineage-24.2" "device/motorola/fogos"
+clone_if_missing "${ORG_BASE}/android_device_motorola_sm6375-common.git" "lineage-24.2" "device/motorola/sm6375-common"
 clone_if_missing "${ORG_BASE}/proprietary_vendor_motorola_fogos.git" "lineage-24.0" "vendor/motorola/fogos"
-clone_if_missing "${ORG_BASE}/proprietary_vendor_motorola_sm6375-common.git" "lineage-24.0" "vendor/motorola/sm6375-common"
-clone_if_missing "${ORG_BASE}/android_kernel_motorola_sm6375-6.1.git" "lineage-24.0" "kernel/motorola/sm6375-6.1"
+clone_if_missing "${ORG_BASE}/proprietary_vendor_motorola_sm6375-common.git" "lineage-24.2" "vendor/motorola/sm6375-common"
+clone_if_missing "${ORG_BASE}/android_kernel_motorola_sm6375-6.1.git" "lineage-24.2" "kernel/motorola/sm6375-6.1"
 if [ -f "kernel/motorola/sm6375-6.1/.gitmodules" ] && grep -q "KernelSU" "kernel/motorola/sm6375-6.1/.gitmodules" && [ ! -f "kernel/motorola/sm6375-6.1/KernelSU/kernel/Kconfig" ]; then
     echo "[submodule] Initializing BakaSU submodule in kernel/motorola/sm6375-6.1"
     git -C "kernel/motorola/sm6375-6.1" submodule update --init KernelSU
 fi
-clone_if_missing "${ORG_BASE}/android_hardware_motorola.git" "lineage-24.0-6.1" "hardware/motorola"
+clone_if_missing "${ORG_BASE}/android_hardware_motorola.git" "lineage-24.2" "hardware/motorola"
 clone_if_missing "${ORG_BASE}/android_hardware_samsung_slsi_nfc.git" "lineage-24.0-6.1" "hardware/samsung_slsi/nfc"
 
 # 2. Dolby Atmos HAL & FogosParts
-clone_if_missing "${ORG_BASE}/hardware_dolby.git" "16" "hardware/dolby"
+clone_if_missing "${ORG_BASE}/hardware_dolby.git" "lineage-24.2" "hardware/dolby"
 clone_if_missing "https://github.com/fogos-5-4/android_packages_apps_FogosParts.git" "main" "packages/apps/FogosParts"
 
 # 3. Linux 6.1 QCOM HAL trees (userspace HALs, cannot be inlined in kernel)
 clone_if_missing "${SEDONA_BASE}/android_hardware_qcom_audio.git" "lineage-24.0-6.1" "hardware/qcom-caf/fogos-legacy-audio"
-clone_if_missing "${SEDONA_BASE}/android_hardware_qcom_display.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/display"
+clone_if_missing "${ORG_BASE}/android_hardware_qcom_display.git" "lineage-24.2" "hardware/qcom-caf/sm6375-6.1/display"
 clone_if_missing "${SEDONA_BASE}/android_hardware_qcom_audio_ar.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/audio/primary-hal"
 clone_if_missing "${SEDONA_BASE}/android_vendor_qcom_opensource_arpal_lx.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/audio/pal"
 clone_if_missing "${SEDONA_BASE}/android_vendor_qcom_opensource_agm.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/audio/agm"
 clone_if_missing "${SEDONA_BASE}/android_vendor_qcom_opensource_audioreach_graphservices.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/audio/graphservices"
-clone_if_missing "${SEDONA_BASE}/android_vendor_qcom_opensource_data_ipa_cfg_mgr.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr"
+clone_if_missing "${ORG_BASE}/android_vendor_qcom_opensource_data_ipa_cfg_mgr.git" "lineage-24.2" "hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr"
 clone_if_missing "${SEDONA_BASE}/android_vendor_qcom_opensource_dataipa.git" "lineage-24.0-6.1" "hardware/qcom-caf/sm6375-6.1/dataipa"
 
 # 4. QCOM 6.1 overrides replacing stock ROM trees when still upstream
