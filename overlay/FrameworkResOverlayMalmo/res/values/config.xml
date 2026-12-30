@@ -271,6 +271,10 @@
 
     <integer name="config_defaultRefreshRateInZone">120</integer>
 
+    <!-- Allow Night Light slider to go much subtler (stock 4082K still cuts ~28% blue;
+         6500K gives a ~3.3% blue cut with no curve overshoot on AOSP coefficients). -->
+    <integer name="config_nightDisplayColorTemperatureMax">6500</integer>
+
     <dimen name="status_bar_height_default">28dp</dimen>
 
     <dimen name="status_bar_height_landscape">28dp</dimen>
